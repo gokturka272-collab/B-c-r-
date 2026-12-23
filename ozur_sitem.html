@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b101b">
+<title>Sana Birkaç Sözüm Var ❤️</title>
+<style>
+:root{--bg:#160f18;--panel:#281b29;--pink:#f4a9c0;--cream:#fff4ef;--muted:#cbb8c2}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(ellipse at top,#51283f 0,#211522 42%,#120d14 100%);overflow-x:hidden}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float-heart{position:absolute;bottom:-35px;color:#f4a9c0;opacity:.0;animation:rise linear forwards}
+@keyframes rise{10%{opacity:.55}90%{opacity:.35}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+header,nav,main,footer{position:relative;z-index:1}
+header{text-align:center;padding:42px 18px 22px}
+.kicker{font:11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--pink)}
+h1{font-size:clamp(36px,8vw,66px);font-weight:400;margin:14px 0 8px}
+header p{font:14px Arial,sans-serif;color:var(--muted);line-height:1.6}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px 12px 25px}
+nav button,.btn{border:1px solid #79506a;background:#302032;color:var(--cream);padding:11px 16px;border-radius:30px;cursor:pointer;font:13px Arial,sans-serif;transition:.2s}
+nav button:hover,nav button.active,.btn:hover{background:var(--pink);color:#281520;border-color:var(--pink)}
+main{width:min(850px,92%);margin:0 auto 55px}
+.page{display:none;animation:fade .35s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel{background:rgba(40,27,41,.92);border:1px solid #654158;border-radius:22px;padding:clamp(21px,5vw,40px);box-shadow:0 20px 65px #0005}
+h2{font-size:29px;font-weight:400;color:var(--pink);margin:0 0 15px}
+p{line-height:1.8}
+.center{text-align:center}.heart{font-size:34px;color:var(--pink);animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.letter{font-size:18px;white-space:pre-wrap}
+.hint{font:12px/1.6 Arial,sans-serif;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin-top:20px}
+.photo{width:100%;height:230px;object-fit:cover;border-radius:14px;border:1px solid #79506a}
+input[type=file]{max-width:100%;margin:12px 0;color:var(--muted)}
+textarea{width:100%;min-height:125px;background:#170f19;border:1px solid #79506a;border-radius:13px;color:var(--cream);padding:14px;font:15px/1.6 Georgia,serif;resize:vertical}
+audio{width:100%;margin:15px 0}
+.note{background:#382638;border-left:3px solid var(--pink);padding:14px 16px;border-radius:8px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.note button{margin-top:10px}
+footer{text-align:center;color:#a58e9c;font:11px Arial,sans-serif;padding:0 15px 32px}
+#surprise{display:none;margin-top:22px;padding:20px;border:1px dashed var(--pink);border-radius:16px;color:#ffe0e9;line-height:1.8}
+.small{font-size:13px;color:var(--muted)}
+@media(max-width:500px){nav button{padding:10px 12px}.photo{height:190px}}
+</style>
+</head>
+<body>
+<div id="hearts" aria-hidden="true"></div>
+<header>
+ <div class="kicker">Sadece sana özel</div>
+ <h1>Sana Birkaç Sözüm Var</h1>
+ <p>Her sayfasında sana anlatmak istediğim küçük bir şey var</p>
+</header>
+<nav aria-label="Sayfalar">
+ <button class="active" data-page="home">Başlangıç</button>
+ <button data-page="photos">Anılarımız</button>
+ <button data-page="song">Şarkımız</button>
+ <button data-page="notes">Notlarım</button>
+</nav>
+<main>
+ <section class="page active" id="home">
+  <div class="panel center">
+   <div class="heart">♥</div>
+   <h2>Önce senden özür dilemek istiyorum</h2>
+   <p class="letter" id="letter">Bazen sana hissettirmem gereken sevgiyi yeterince gösteremediğimi biliyorum. Seni beklettiğim, ihmal edilmiş hissettirdiğim ya da güzel olduğunu söylemeyi unuttuğum anlar için gerçekten özür dilerim.
+
+Bunları bir bahaneyle açıklamak istemiyorum. Seni kırdıysam bunu ciddiye alıyorum. Sadece özür dilemek değil, bundan sonra sevgimi sözlerimle ve davranışlarımla daha iyi göstermek istiyorum.
+
+Bu küçük siteyi de sana ayırdım. İçindeki her fotoğraf, her şarkı ve her not bizim için güzel bir anıya dönüşsün istiyorum. Seni seviyorum.</p>
+   <p class="small">Bu mektubu HTML dosyasındaki “letter” bölümünden değiştirebilirsin.</p>
+   <button class="btn" onclick="showPage('photos')">Anılarımıza geç →</button>
+   <div style="margin-top:18px"><button class="btn" onclick="document.getElementById('surprise').style.display='block';this.style.display='none'">Sana küçük bir sürprizim var ♥</button></div>
+   <div id="surprise">Senden hemen her şeyi unutmanı beklemiyorum. Sadece kalbini kırdığım yeri anlamak ve bunu telafi etmek için bana fırsat vermeni istiyorum. Sen benim için değerlisin. ♥</div>
+  </div>
+ </section>
+ <section class="page" id="photos">
+  <div class="panel">
+   <h2>Biriktirdiğimiz anılar</h2>
+   <p>Birlikte çekildiğiniz fotoğrafları seçerek buraya ekleyebilirsin.</p>
+   <input id="photoInput" type="file" accept="image/*" multiple>
+   <div id="photoGrid" class="grid"></div>
+   <p class="hint">Fotoğraflar bu tarayıcıda saklanır. Tarayıcı verilerini silersen kaldırılabilir.</p>
+  </div>
+ </section>
+ <section class="page" id="song">
+  <div class="panel">
+   <h2>Bizim şarkımız</h2>
+   <p>Size özel şarkıyı cihazından seçebilirsin.</p>
+   <input id="songInput" type="file" accept="audio/*">
+   <div id="songName" class="hint">Henüz şarkı seçilmedi.</div>
+   <audio id="player" controls hidden></audio>
+   <p class="small">Bu şarkı neden sizin için özel?</p>
+   <textarea id="songNote" placeholder="Bu şarkıyı seçtim çünkü..."></textarea>
+   <button class="btn" id="saveSong">Şarkı notunu kaydet</button>
+   <div id="songSaved" class="note" hidden></div>
+  </div>
+ </section>
+ <section class="page" id="notes">
+  <div class="panel">
+   <h2>Sana bırakacağım notlar</h2>
+   <p>İçinden geçenleri yaz ve notlarına ekle.</p>
+   <textarea id="noteInput" placeholder="Sana söylemek istediğim..."></textarea>
+   <p><button class="btn" id="addNote">Notumu ekle ♥</button></p>
+   <div id="noteList"></div>
+  </div>
+ </section>
+</main>
+<footer>En güzel özür, değişen davranışlarla anlam kazanır. ♥</footer>
+<script>
+const KEY='ozel-ozur-sitesi-v2';
+const empty=()=>({photos:[],notes:[],songNote:''});
+function data(){try{return JSON.parse(localStorage.getItem(KEY))||empty()}catch(e){return empty()}}
+function save(d){try{localStorage.setItem(KEY,JSON.stringify(d));return true}catch(e){alert('Tarayıcı alanı dolmuş olabilir. Birkaç fotoğrafı kaldırıp tekrar dene.');return false}}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function renderPhotos(){const grid=document.getElementById('photoGrid');grid.innerHTML='';data().photos.forEach((src,i)=>{const wrap=document.createElement('div'),img=document.createElement('img'),del=document.createElement('button');img.src=src;img.className='photo';img.alt='Birlikte çekilmiş fotoğraf';del.className='btn';del.textContent='Fotoğrafı kaldır';del.onclick=()=>{const d=data();d.photos.splice(i,1);save(d);renderPhotos()};wrap.append(img,del);grid.append(wrap)})}
+document.getElementById('photoInput').addEventListener('change',async e=>{const d=data();for(const f of [...e.target.files]){if(!f.type.startsWith('image/'))continue;const src=await new Promise(resolve=>{const im=new Image(),url=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1100/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);resolve(c.toDataURL('image/jpeg',.76))};im.onerror=()=>{URL.revokeObjectURL(url);resolve(null)};im.src=url});if(src)d.photos.push(src)}save(d);renderPhotos();e.target.value=''});
+document.getElementById('songInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const p=document.getElementById('player');if(p.dataset.url)URL.revokeObjectURL(p.dataset.url);const u=URL.createObjectURL(f);p.src=u;p.dataset.url=u;p.hidden=false;document.getElementById('songName').textContent='Seçilen şarkı: '+f.name});
+document.getElementById('saveSong').onclick=()=>{const d=data();d.songNote=document.getElementById('songNote').value;save(d);const box=document.getElementById('songSaved');box.textContent=d.songNote||'Henüz bir not yazmadın.';box.hidden=false};
+function renderNotes(){const list=document.getElementById('noteList');list.innerHTML='';data().notes.forEach((n,i)=>{const box=document.createElement('div'),del=document.createElement('button');box.className='note';box.append(document.createTextNode(n));del.className='btn';del.textContent='Notu sil';del.onclick=()=>{const d=data();d.notes.splice(i,1);save(d);renderNotes()};box.append(document.createElement('br'),del);list.append(box)})}
+document.getElementById('addNote').onclick=()=>{const t=document.getElementById('noteInput'),v=t.value.trim();if(!v){alert('Önce notunu yaz.');return}const d=data();d.notes.unshift(v);if(save(d)){t.value='';renderNotes()}};
+document.getElementById('songNote').value=data().songNote;
+if(data().songNote){const b=document.getElementById('songSaved');b.textContent=data().songNote;b.hidden=false}
+renderPhotos();renderNotes();
+setInterval(()=>{const h=document.createElement('span');h.className='float-heart';h.textContent=Math.random()>.5?'♥':'♡';h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*18)+'px';h.style.animationDuration=(7+Math.random()*6)+'s';document.getElementById('hearts').append(h);setTimeout(()=>h.remove(),14000)},900);
+</script>
+</body>
+</html>
